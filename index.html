@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obec Svárov – Oficiální stránky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --paper: #f5f2ed;
+    --accent: #1e3f6e;
+    --accent-light: #2d5a9e;
+    --rule: #c8bfb0;
+    --muted: #6b6560;
+    --white: #ffffff;
+    --gap: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 400;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+
+  /* ─── TOP BAR ─── */
+  .topbar {
+    background: var(--accent);
+    color: var(--white);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.45rem var(--gap);
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .topbar a { color: var(--white); text-decoration: none; opacity: 0.85; }
+  .topbar a:hover { opacity: 1; }
+  .topbar-left, .topbar-right { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+
+  /* ─── HEADER ─── */
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--rule);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0.8rem var(--gap);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .logo-seal {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+  }
+  .logo-text { line-height: 1.2; }
+  .logo-text strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--accent);
+  }
+  .logo-text span {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ─── NAV ─── */
+  nav { display: flex; align-items: center; gap: 0.1rem; }
+  nav a {
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.5rem 0.9rem;
+    border-radius: 3px;
+    letter-spacing: 0.01em;
+    transition: background 0.15s, color 0.15s;
+  }
+  nav a:hover, nav a.active { background: var(--accent); color: var(--white); }
+
+  .burger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.4rem;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .burger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--ink);
+    transition: all 0.25s;
+  }
+  .burger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .burger.open span:nth-child(2) { opacity: 0; }
+  .burger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  .mobile-nav {
+    display: none;
+    flex-direction: column;
+    background: var(--white);
+    border-top: 1px solid var(--rule);
+    padding: 0.75rem var(--gap) 1rem;
+    gap: 0.1rem;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 3px;
+  }
+  .mobile-nav a:hover { background: var(--accent); color: var(--white); }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--accent);
+    color: var(--white);
+    padding: clamp(3rem, 8vw, 6rem) var(--gap);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    left: 40%;
+    bottom: -60px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: center;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+  }
+  .hero-motto {
+    font-size: 1rem;
+    opacity: 0.75;
+    font-style: italic;
+    margin-bottom: 2rem;
+    font-family: 'Playfair Display', serif;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .hero-seal {
+    width: clamp(120px, 15vw, 200px);
+    opacity: 0.18;
+    flex-shrink: 0;
+  }
+
+  /* ─── QUICK LINKS ─── */
+  .quicklinks {
+    background: var(--ink);
+    padding: 0;
+  }
+  .quicklinks-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .quicklink {
+    display: block;
+    text-decoration: none;
+    color: var(--white);
+    padding: 1.1rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    transition: background 0.15s;
+    line-height: 1.3;
+  }
+  .quicklink:last-child { border-right: none; }
+  .quicklink:hover { background: var(--accent); }
+
+  /* ─── MAIN LAYOUT ─── */
+  .main-layout {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: var(--gap);
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--accent);
+  }
+  .section-head a {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .section-head a:hover { color: var(--accent); }
+
+  /* ─── NEWS ─── */
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+  .news-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--rule);
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .news-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+  }
+  .news-card-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    background: var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+  .news-card-img svg { width: 32px; opacity: 0.3; }
+  .news-card-body { padding: 1rem; flex: 1; }
+  .news-date {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .news-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    line-height: 1.35;
+    font-weight: 700;
+  }
+
+  /* ─── DESKA (úřední deska) ─── */
+  .deska-list { list-style: none; }
+  .deska-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--rule);
+    gap: 1rem;
+  }
+  .deska-item:last-child { border-bottom: none; }
+  .deska-item a {
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.9rem;
+    flex: 1;
+  }
+  .deska-item a:hover { color: var(--accent); }
+  .deska-item time {
+    font-size: 0.75rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar { display: flex; flex-direction: column; gap: 2rem; }
+
+  .sidebar-block {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    padding: 1.25rem;
+  }
+  .sidebar-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--accent);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.6rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Office hours */
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--paper);
+  }
+  .hours-row span:first-child { color: var(--muted); }
+
+  /* Contact */
+  .contact-line {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.88rem;
+    padding: 0.35rem 0;
+  }
+  .contact-line a { color: var(--ink); text-decoration: none; }
+  .contact-line a:hover { color: var(--accent); }
+  .contact-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Zpravodaj */
+  .zpravodaj-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--paper);
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.88rem;
+    transition: color 0.15s;
+  }
+  .zpravodaj-item:hover { color: var(--accent); }
+  .zpravodaj-date-badge {
+    background: var(--accent);
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Facts */
+  .facts-list { list-style: none; }
+  .facts-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.88rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--paper);
+  }
+  .facts-list li::before {
+    content: '';
+    display: block;
+    width: 14px;
+    height: 2px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.65);
+    margin-top: 4rem;
+    padding: 3rem var(--gap) 1.5rem;
+  }
+  .footer-grid {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .footer-col h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    color: var(--white);
+    margin-bottom: 0.9rem;
+  }
+  .footer-col p { font-size: 0.82rem; line-height: 1.7; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.4rem; }
+  .footer-col ul a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.55);
+    font-size: 0.82rem;
+    transition: color 0.15s;
+  }
+  .footer-col ul a:hover { color: var(--white); }
+  .footer-bottom {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .footer-bottom a { color: rgba(255,255,255,0.45); text-decoration: none; }
+  .footer-bottom a:hover { color: var(--white); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .main-layout { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .quicklinks-inner { grid-template-columns: repeat(3, 1fr); }
+    .quicklink:nth-child(3) { border-right: none; }
+    .quicklink:nth-child(4) { border-right: 1px solid rgba(255,255,255,0.1); }
+  }
+  @media (max-width: 640px) {
+    nav { display: none; }
+    .burger { display: flex; }
+    .news-grid { grid-template-columns: 1fr; }
+    .quicklinks-inner { grid-template-columns: 1fr 1fr; }
+    .quicklink:nth-child(2),
+    .quicklink:nth-child(4) { border-right: none; }
+    .quicklink:nth-child(3) { border-right: 1px solid rgba(255,255,255,0.1); }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-seal { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span>📞 <a href="tel:+420312698417">+420 312 698 417</a></span>
+    <span>✉ <a href="mailto:ousvarov@gmail.com">ousvarov@gmail.com</a></span>
+  </div>
+  <div class="topbar-right">
+    <span>PO, ST: 8:00–17:00 &nbsp;|&nbsp; ÚT, ČT: 8:00–12:00</span>
+    <span>Hlavní č. 1, 273 51 Svárov</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <!-- Pečeť obce – SVG placeholder ve stylu razítka -->
+      <svg class="logo-seal" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="46" stroke="#1e3f6e" stroke-width="3"/>
+        <circle cx="50" cy="50" r="38" stroke="#1e3f6e" stroke-width="1" stroke-dasharray="3 3"/>
+        <path d="M50 20 C50 20 62 35 62 50 C62 62 56 70 50 75 C44 70 38 62 38 50 C38 35 50 20 50 20Z" fill="#1e3f6e" opacity="0.12"/>
+        <text x="50" y="54" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#1e3f6e" font-weight="bold">SVÁROV</text>
+        <text x="50" y="65" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" fill="#1e3f6e">1249</text>
+        <path d="M24 50 A26 26 0 0 1 76 50" stroke="#1e3f6e" stroke-width="1" fill="none"/>
+      </svg>
+      <div class="logo-text">
+        <strong>Obec Svárov</strong>
+        <span>Středočeský kraj</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#" class="active">Úvod</a>
+      <a href="#nase-obec">Naše obec</a>
+      <a href="#urad">Obecní úřad</a>
+      <a href="#zivot">Život v obci</a>
+      <a href="#kontakty">Kontakty</a>
+    </nav>
+
+    <button class="burger" id="burger" aria-label="Otevřít menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav">
+    <a href="#">Úvod</a>
+    <a href="#nase-obec">Naše obec</a>
+    <a href="#urad">Obecní úřad</a>
+    <a href="#zivot">Život v obci</a>
+    <a href="#kontakty">Kontakty</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Obec Svárov</h1>
+      <p class="hero-motto">„Dlouhá historie, bohatá přítomnost a slibná budoucnost"</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">1249</span>
+          <span class="stat-label">první zmínka</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">610</span>
+          <span class="stat-label">obyvatel</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">2</span>
+          <span class="stat-label">místní části</span>
+        </div>
+      </div>
+    </div>
+    <!-- Dekorativní kruh - pečeť -->
+    <svg class="hero-seal" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="95" stroke="white" stroke-width="4"/>
+      <circle cx="100" cy="100" r="80" stroke="white" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <circle cx="100" cy="100" r="60" stroke="white" stroke-width="1"/>
+      <path d="M100 40 C100 40 130 65 130 100 C130 125 117 140 100 150 C83 140 70 125 70 100 C70 65 100 40 100 40Z" fill="white" opacity="0.6"/>
+      <text x="100" y="108" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="white" font-weight="bold">SVÁROV</text>
+      <text x="100" y="125" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="white" opacity="0.7">BOHEMIA</text>
+    </svg>
+  </div>
+</section>
+
+<!-- QUICK LINKS -->
+<div class="quicklinks">
+  <div class="quicklinks-inner">
+    <a href="#" class="quicklink">Úřední deska</a>
+    <a href="#" class="quicklink">ZŠ a MŠ Svárov</a>
+    <a href="#" class="quicklink">ZUŠ Svárov</a>
+    <a href="#" class="quicklink">Spolky v obci</a>
+    <a href="#" class="quicklink">Služby obce</a>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-layout">
+
+  <!-- LEFT / MAIN -->
+  <main>
+    <!-- AKTUALITY -->
+    <section id="nase-obec">
+      <div class="section-head">
+        <h2>Aktuality</h2>
+        <a href="#">Všechny zprávy →</a>
+      </div>
+      <div class="news-grid">
+
+        <a class="news-card" href="#">
+          <div class="news-card-img" style="background:#e8e2d8; display:flex; align-items:center; justify-content:center;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#8a8178" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/></svg>
+          </div>
+          <div class="news-card-body">
+            <time class="news-date">15. 4. 2026</time>
+            <h3>Úspěch v Unhošti – Ping Pong klub</h3>
+          </div>
+        </a>
+
+        <a class="news-card" href="#">
+          <div class="news-card-img" style="background:#dde2e8; display:flex; align-items:center; justify-content:center;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2d5a9e" stroke-width="1.5"><path d="M3 6h18M8 6V4h8v2M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6"/></svg>
+          </div>
+          <div class="news-card-body">
+            <time class="news-date">13. 4. 2026</time>
+            <h3>Omluva za zrušené čištění ulic</h3>
+          </div>
+        </a>
+
+        <a class="news-card" href="#">
+          <div class="news-card-img" style="background:#e8e5d8; display:flex; align-items:center; justify-content:center;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#8a7c4a" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
+          <div class="news-card-body">
+            <time class="news-date">9. 4. 2026</time>
+            <h3>Příměstský tábor Chýně 2026</h3>
+          </div>
+        </a>
+
+        <a class="news-card" href="#">
+          <div class="news-card-img" style="background:#e0e4ea; display:flex; align-items:center; justify-content:center;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#4a5c7c" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="news-card-body">
+            <time class="news-date">8. 4. 2026</time>
+            <h3>Čištění komunikací – zákaz parkování</h3>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ÚŘEDNÍ DESKA -->
+    <section id="urad">
+      <div class="section-head">
+        <h2>Z úřední desky</h2>
+        <a href="#">Celá deska →</a>
+      </div>
+      <ul class="deska-list">
+        <li class="deska-item">
+          <a href="#">Opatření obecné povahy č. 88/2026 – přechodná úprava provozu</a>
+          <time>1. 4. – 16. 4. 2026</time>
+        </li>
+        <li class="deska-item">
+          <a href="#">Rozpočtové opatření č. 5/2025</a>
+          <time>21. 1. 2026</time>
+        </li>
+        <li class="deska-item">
+          <a href="#">Schválený rozpočet obce Svárov na rok 2026</a>
+          <time>19. 1. 2026</time>
+        </li>
+        <li class="deska-item">
+          <a href="#">Rozpočtové opatření č. 4/2025</a>
+          <time>20. 10. 2025</time>
+        </li>
+        <li class="deska-item">
+          <a href="#">Rozpočtové opatření č. 3/2025</a>
+          <time>4. 8. 2025</time>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- KONTAKT -->
+    <div class="sidebar-block" id="kontakty">
+      <h3>Obecní úřad</h3>
+      <div class="contact-line"><span class="contact-dot"></span><a href="tel:+420312698417">+420 312 698 417</a></div>
+      <div class="contact-line"><span class="contact-dot"></span><a href="mailto:ousvarov@gmail.com">ousvarov@gmail.com</a></div>
+      <div class="contact-line"><span class="contact-dot"></span><span>Hlavní č. 1, 273 51 Svárov</span></div>
+    </div>
+
+    <!-- ÚŘEDNÍ HODINY -->
+    <div class="sidebar-block">
+      <h3>Úřední hodiny</h3>
+      <div class="hours-row"><span>Pondělí</span><span>8:00–17:00</span></div>
+      <div class="hours-row"><span>Úterý</span><span>8:00–12:00</span></div>
+      <div class="hours-row"><span>Středa</span><span>8:00–17:00</span></div>
+      <div class="hours-row"><span>Čtvrtek</span><span>8:00–12:00</span></div>
+      <div class="hours-row" style="border:none;"><span>Pátek</span><span style="color:var(--muted)">zavřeno</span></div>
+    </div>
+
+    <!-- ZPRAVODAJ -->
+    <div class="sidebar-block" id="zivot">
+      <h3>Svárovský zpravodaj</h3>
+      <a class="zpravodaj-item" href="#">
+        <span class="zpravodaj-date-badge">4/2026</span>
+        <span>Zpravodaj č. 2/2026</span>
+      </a>
+      <a class="zpravodaj-item" href="#">
+        <span class="zpravodaj-date-badge">1/2026</span>
+        <span>Zpravodaj č. 1/2026</span>
+      </a>
+      <a class="zpravodaj-item" href="#" style="border:none;">
+        <span class="zpravodaj-date-badge" style="background:var(--muted);">2025</span>
+        <span>Archiv zpravodajů</span>
+      </a>
+    </div>
+
+    <!-- FAKTA -->
+    <div class="sidebar-block">
+      <h3>O obci</h3>
+      <ul class="facts-list">
+        <li>První zmínka roku 1249</li>
+        <li>610 obyvatel</li>
+        <li>Místní části: Svárov, Rymáň</li>
+        <li>ZŠ a MŠ Svárov</li>
+        <li>ZUŠ Svárov</li>
+        <li>Kompostárna a sběrný dvůr</li>
+      </ul>
+    </div>
+
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Obec Svárov</h4>
+      <p>„Dlouhá historie, bohatá přítomnost a slibná budoucnost"<br><br>
+      Hlavní č. 1<br>273 51 Svárov<br>IČ: 00234710</p>
+    </div>
+    <div class="footer-col">
+      <h4>Naše obec</h4>
+      <ul>
+        <li><a href="#">Historie</a></li>
+        <li><a href="#">Organizační struktura</a></li>
+        <li><a href="#">Hřiště – rezervace</a></li>
+        <li><a href="#">Služby obce</a></li>
+        <li><a href="#">Kroniky</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Obecní úřad</h4>
+      <ul>
+        <li><a href="#">Úřední deska</a></li>
+        <li><a href="#">Formuláře</a></li>
+        <li><a href="#">e-podatelna</a></li>
+        <li><a href="#">Povinné informace</a></li>
+        <li><a href="#">GDPR</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Život v obci</h4>
+      <ul>
+        <li><a href="#">Spolky a sdružení</a></li>
+        <li><a href="#">Kultura a sport</a></li>
+        <li><a href="#">Svárovská Beseda</a></li>
+        <li><a href="#">Zpravodaj</a></li>
+        <li><a href="#">ZŠ a MŠ Svárov</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Obec Svárov – Oficiální stránky obce</span>
+    <div style="display:flex; gap:1.5rem;">
+      <a href="#">Prohlášení o přístupnosti</a>
+      <a href="#">Ochrana soukromí</a>
+      <a href="#">Mapa webu</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const mobileNav = document.getElementById('mobile-nav');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+  });
+</script>
+</body>
+</html>
